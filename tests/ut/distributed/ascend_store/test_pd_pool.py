@@ -962,6 +962,7 @@ def test_deferred_draft_publication_propagates_pin_failure(monkeypatch, fail_pin
     connector = object.__new__(LayerwisePoolConnector)
     connector.worker = worker
     connector._connector_metadata = metadata
+    connector._kv_transfer_config = MagicMock(is_kv_producer=True)
     monkeypatch.setattr("vllm.v1.worker.gpu.kv_connector.get_kv_transfer_group", lambda: connector)
     monkeypatch.setattr(connector, "register_kv_caches", MagicMock())
     runtime = ActiveKVConnector(MagicMock(), {})
